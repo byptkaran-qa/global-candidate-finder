@@ -152,3 +152,19 @@ There were no JavaScript errors. Browsers always log these network messages, and
 - Real Excel opening the CSV was not automated. The bytes were checked: BOM, quoting and column count.
 - Safari and Firefox were not run. Only standard APIs are used: fetch, AbortController, structuredClone, DOMParser, Blob.
 - Results quality depends on live public data, which changes over time.
+
+## 7. Version 3 (17 Dec 2026): Non-IT GitHub search, Researcher tag, allowance label
+
+**Live Non-IT searches, before and after** (same searches, live APIs, no token):
+
+| Search | Before: candidates | After: candidates | GitHub matches now |
+|---|---|---|---|
+| India + HR Manager | 12 | 22 | 93 |
+| USA + Accountant | 15 | 25 | 165 |
+| UK + Sales Manager | 10 | 20 | 36 |
+
+- **Relevance check (India + Recruiter):** 8 of the 10 GitHub results name a recruiter or talent acquisition job in their bio; the other 2 have no bio text loaded. An earlier draft used the word "sourcer", which matched "open sourcer" developers; it was replaced with "talent acquisition".
+- **Researcher tag:** shown only on candidates found solely through OpenAlex (live: 12, 15 and 10 tagged in the three searches above).
+- **OpenAlex usage:** shown as a percentage of the free daily allowance, with no dollar sign.
+
+**Automated suites:** feature tests 47/47 pass (4 new: no dollar sign, Researcher tag, Non-IT GitHub phrases, no language filter for Non-IT). Token security tests 16/16 pass. No JavaScript errors; no overflow at 375 px.

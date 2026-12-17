@@ -28,6 +28,7 @@ Checked 15 Dec 2026. CORS was tested from a `file://` page (origin `null`). Limi
   - GitHub combines several `location:` filters, and words joined with `OR`, as "any of". So one search covers the country, its other names and its major cities. For example, India also covers Bengaluru, Mumbai, Delhi, Hyderabad, Chennai and Pune.
   - The query stays within GitHub's limits: at most 5 operators and 256 characters.
   - Measured on 15 Dec 2026: India + Java went from 5,245 to 12,192 matches.
+  - **Non-IT roles (since 17 Dec 2026):** GitHub is also searched for HR, recruiting, finance, sales, marketing, operations, support, admin, supply chain and procurement roles. Only exact job phrases are used (for example `"talent acquisition"`, `"finance manager"`), never broad words such as "logistics" or "sourcer" that match developers. No programming-language filter is added.
   - It then makes one `/users/{login}` call per hit, while the hourly quota lasts. Hits it cannot load are still listed, with only the facts the search guaranteed, each marked *Inferred*.
   - "Load full profile" and "Load repos & links" on a card fetch more on demand: `/users/{login}`, `/repos` and `/social_accounts`.
 - **Stack Exchange**
@@ -61,6 +62,6 @@ Checked 15 Dec 2026. CORS was tested from a `file://` page (origin `null`). Limi
   - "Pune, India" and "Bengaluru" are recognised. A city list maps common cities to countries; those matches are marked *Inferred*.
   - "Remote", "Earth" or an empty location can't be placed. These profiles are hidden when a country is selected.
   - GitHub's `location:` filter matches text only. The app adds major cities and regions to reduce misses, but smaller towns not on the list can still be missed.
-- Non-IT coverage is thin. Free public APIs mostly hold technical and academic profiles. Non-IT results are mainly researchers in the field and community members whose own profile mentions the role.
-- OpenAlex results are academics, not necessarily practitioners.
+- Non-IT coverage is still thinner than IT. Results come from GitHub members whose bio names the job (often tech recruiters, finance and sales people at tech companies), community members, and researchers in the field.
+- OpenAlex results are academics, not necessarily practitioners. Candidates found only through OpenAlex carry a **Researcher** tag.
 - Without keys, everyone on the same network shares the limits (an office NAT, for example). If several recruiters search at once, they hit the limits sooner.

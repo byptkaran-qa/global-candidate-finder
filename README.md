@@ -2,10 +2,13 @@
 
 Find public professional profiles worldwide using free public APIs: GitHub, Stack Exchange, OpenAlex and, optionally, ORCID.
 
+- **Open the app:** https://byptkaran-qa.github.io/global-candidate-finder/
+- **User manual (Word, with screenshots):** [Global-Candidate-Finder-User-Manual.docx](https://github.com/byptkaran-qa/global-candidate-finder/raw/main/Global-Candidate-Finder-User-Manual.docx)
+
 ## Open it
 
-1. Copy `global-candidate-finder.html` to your computer. Email, Teams or a shared drive are all fine.
-2. Double-click it to open it in Chrome, Edge or Firefox. There's nothing to install, no login and no server.
+1. Open https://byptkaran-qa.github.io/global-candidate-finder/ in your browser. This always gives you the latest version.
+2. Or copy `global-candidate-finder.html` to your computer (email, Teams or a shared drive) and double-click it to open it in Chrome, Edge or Firefox. There's nothing to install, no login and no server.
 3. You need internet access. Searches go directly from your browser to the public APIs.
 
 ## Search
@@ -46,6 +49,7 @@ Find public professional profiles worldwide using free public APIs: GitHub, Stac
 - **Relevance score:** how well the public data matches *your search terms*. Open "Why this score" to see each factor. It does **not** measure quality, suitability, or whether someone is looking for a job. Unknown information earns no points.
 - **Contact details:** only what the person published. Nothing is guessed. No free source provides phone numbers.
 - **View Profile:** opens the original public profile, which is the source of truth.
+- **Researcher tag:** the person was found only through academic publications (OpenAlex). They are a researcher in the field and may not work in an industry role.
 - **Load full profile / Load repos & links (GitHub):** fetches more public details for that one person when needed. This saves GitHub's hourly limit.
 
 ## Optional: GitHub token (more GitHub results)
@@ -88,7 +92,7 @@ ORCID's Public API terms forbid use "in connection with any revenue-generating p
 | GitHub: "shown without details" / "rate limit reached" | 60 profile reads per hour without a token | Add a GitHub token, use "Load full profile" later, or wait until the time shown |
 | GitHub: "rejected your token" | Token wrong, expired or revoked | Remove it, or paste a new one |
 | Stack Exchange: "limiting requests" | 300 requests per day per network, plus burst limits | Try later, or untick Stack Exchange |
-| OpenAlex: "Free daily budget left: $0.0xx" | Shared daily budget for your network | Results stop when it reaches $0. It resets daily |
+| OpenAlex: "Free daily allowance left: 33%" | Free daily allowance shared by your network. It is free and nothing is ever charged | OpenAlex stops answering at 0% until the next day. Other sources keep working |
 | "Could not reach the service" | Offline, blocked by a firewall, or rate-limited | Check your connection. The other sources still work |
 
 The limits are per network, so colleagues in the same office share them.

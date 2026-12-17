@@ -173,6 +173,7 @@ details.sub[open]>summary{margin-bottom:8px}
 .score-note{font-size:11.5px;color:var(--text-3);margin-top:6px}
 .card-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--border);padding-top:10px;font-size:12px;color:var(--text-3)}
 .card-foot .spacer{flex:1}
+.rtag{display:inline-block;margin-left:8px;font-size:11px;font-weight:700;color:#9A4A2A;background:#FDF1EC;border:1px solid #F5C9B6;border-radius:999px;padding:0 8px;vertical-align:2px;white-space:nowrap}
 .src-tag{background:#f1f5f9;border-radius:4px;padding:1px 6px;color:var(--text-2);font-weight:600}
 .evidence{margin:0;padding-left:18px;font-size:12.5px}
 
@@ -323,7 +324,7 @@ details.sub[open]>summary{margin-bottom:8px}
       <tbody>
         <tr><td><a href="https://docs.github.com/en/rest" target="_blank" rel="noopener noreferrer">GitHub REST API</a></td><td>IT; some analyst/project roles</td><td>None / free (optional personal token)</td><td>No token: 10 searches/min, 60 profile reads/hour per IP. With your token: 30 searches/min, 5,000 reads/hour</td><td>Matches the profile's free-text location</td><td>Not provided</td><td>Public email, website and X/Twitter, only if the person set them</td></tr>
         <tr><td><a href="https://api.stackexchange.com/docs" target="_blank" rel="noopener noreferrer">Stack Exchange API</a></td><td>IT (Stack Overflow); Non-IT (PM, Workplace, Personal Finance, Operations Research sites)</td><td>None / free</td><td>300 calls per day per IP address</td><td>Checked in this page against the profile's location text</td><td>Not provided</td><td>Website link only</td></tr>
-        <tr><td><a href="https://docs.openalex.org/" target="_blank" rel="noopener noreferrer">OpenAlex</a></td><td>Researchers and specialists, IT and Non-IT</td><td>None / free</td><td>Shared $0.10 daily budget per network (about 100 searches here)</td><td>Country of the person's last known institution</td><td>Not provided</td><td>None (ORCID link if known)</td></tr>
+        <tr><td><a href="https://docs.openalex.org/" target="_blank" rel="noopener noreferrer">OpenAlex</a></td><td>Researchers and specialists, IT and Non-IT</td><td>None / free</td><td>Free daily allowance per network (about 100 searches here)</td><td>Country of the person's last known institution</td><td>Not provided</td><td>None (ORCID link if known)</td></tr>
         <tr><td><a href="https://info.orcid.org/documentation/integration-guide/" target="_blank" rel="noopener noreferrer">ORCID Public API</a> (off by default)</td><td>Researchers' employment and education</td><td>None / free, <strong>non-commercial use only</strong></td><td>Not published; this page sends few requests</td><td>Checked in this page against address and employer country</td><td><strong>Calculated from employment dates the person entered themselves</strong></td><td>Email, only if the person made it public</td></tr>
       </tbody>
     </table>
@@ -535,22 +536,22 @@ const ROLES = {
     "Technical Architect": { syn: ["Solution Architect", "Software Architect", "Solutions Architect", "Enterprise Architect"], gh: "architect", lang: null, tag: "architecture", topic: "software architecture" }
   },
   nonit: {
-    "HR Manager": { syn: ["Human Resources Manager", "HR Business Partner", "HRBP", "People Manager", "People Operations Manager"], gh: null, se: "workplace", topic: "human resource management" },
-    "HR Executive": { syn: ["Human Resources Executive", "HR Generalist", "HR Officer", "HR Coordinator"], gh: null, se: "workplace", topic: "human resource management" },
-    "Recruiter": { syn: ["Technical Recruiter", "Recruitment Consultant", "Talent Sourcer", "Recruiting Specialist"], gh: null, se: "workplace", topic: "recruitment" },
-    "Talent Acquisition Specialist": { syn: ["Talent Acquisition Partner", "Talent Acquisition Manager", "TA Specialist", "Recruiter"], gh: null, se: "workplace", topic: "recruitment" },
-    "Accountant": { syn: ["Chartered Accountant", "CPA", "Staff Accountant", "Accounts Executive", "Bookkeeper"], gh: null, se: "money", topic: "accounting" },
-    "Finance Manager": { syn: ["Financial Manager", "Finance Controller", "Financial Controller", "FP&A Manager"], gh: null, se: "money", topic: "corporate finance" },
+    "HR Manager": { syn: ["Human Resources Manager", "HR Business Partner", "HRBP", "People Manager", "People Operations Manager"], gh: "\"hr manager\"", se: "workplace", topic: "human resource management" },
+    "HR Executive": { syn: ["Human Resources Executive", "HR Generalist", "HR Officer", "HR Coordinator"], gh: "\"hr executive\"", se: "workplace", topic: "human resource management" },
+    "Recruiter": { syn: ["Technical Recruiter", "Recruitment Consultant", "Talent Sourcer", "Recruiting Specialist"], gh: "recruiter", se: "workplace", topic: "recruitment" },
+    "Talent Acquisition Specialist": { syn: ["Talent Acquisition Partner", "Talent Acquisition Manager", "TA Specialist", "Recruiter"], gh: "\"talent acquisition\"", se: "workplace", topic: "recruitment" },
+    "Accountant": { syn: ["Chartered Accountant", "CPA", "Staff Accountant", "Accounts Executive", "Bookkeeper"], gh: "accountant", se: "money", topic: "accounting" },
+    "Finance Manager": { syn: ["Financial Manager", "Finance Controller", "Financial Controller", "FP&A Manager"], gh: "\"finance manager\"", se: "money", topic: "corporate finance" },
     "Business Analyst": { syn: ["Business Systems Analyst", "Functional Analyst", "Requirements Analyst"], gh: "\"business analyst\"", se: "pm", topic: "business analysis" },
     "Project Manager": { syn: ["Program Manager", "Project Lead", "PMP", "Scrum Master", "Delivery Manager"], gh: "\"project manager\"", se: "pm", topic: "project management" },
-    "Operations Manager": { syn: ["Operations Lead", "Operations Head", "Business Operations Manager"], gh: null, se: "pm", topic: "operations management" },
-    "Sales Manager": { syn: ["Sales Lead", "Regional Sales Manager", "Account Manager", "Sales Head"], gh: null, se: null, topic: "sales management" },
-    "Marketing Manager": { syn: ["Digital Marketing Manager", "Brand Manager", "Marketing Lead", "Growth Manager"], gh: null, se: null, topic: "marketing" },
-    "Business Development Executive": { syn: ["Business Development Manager", "BDE", "BDM", "Partnerships Executive"], gh: null, se: null, topic: "business development" },
-    "Customer Support Executive": { syn: ["Customer Service Executive", "Customer Support Specialist", "Support Representative", "Customer Success Executive"], gh: null, se: null, topic: "customer service" },
-    "Administration Manager": { syn: ["Admin Manager", "Office Manager", "Administrative Manager", "Facilities Manager"], gh: null, se: "workplace", topic: "office administration" },
-    "Supply Chain Manager": { syn: ["Logistics Manager", "Supply Chain Lead", "SCM Manager", "Inventory Manager"], gh: null, se: "or", topic: "supply chain management" },
-    "Procurement Manager": { syn: ["Purchasing Manager", "Sourcing Manager", "Buyer", "Procurement Lead"], gh: null, se: null, topic: "procurement" }
+    "Operations Manager": { syn: ["Operations Lead", "Operations Head", "Business Operations Manager"], gh: "\"operations manager\"", se: "pm", topic: "operations management" },
+    "Sales Manager": { syn: ["Sales Lead", "Regional Sales Manager", "Account Manager", "Sales Head"], gh: "\"sales manager\"", se: null, topic: "sales management" },
+    "Marketing Manager": { syn: ["Digital Marketing Manager", "Brand Manager", "Marketing Lead", "Growth Manager"], gh: "\"marketing manager\"", se: null, topic: "marketing" },
+    "Business Development Executive": { syn: ["Business Development Manager", "BDE", "BDM", "Partnerships Executive"], gh: "\"business development\"", se: null, topic: "business development" },
+    "Customer Support Executive": { syn: ["Customer Service Executive", "Customer Support Specialist", "Support Representative", "Customer Success Executive"], gh: "\"customer support\"", se: null, topic: "customer service" },
+    "Administration Manager": { syn: ["Admin Manager", "Office Manager", "Administrative Manager", "Facilities Manager"], gh: "\"office manager\"", se: "workplace", topic: "office administration" },
+    "Supply Chain Manager": { syn: ["Logistics Manager", "Supply Chain Lead", "SCM Manager", "Inventory Manager"], gh: "\"supply chain\"", se: "or", topic: "supply chain management" },
+    "Procurement Manager": { syn: ["Purchasing Manager", "Sourcing Manager", "Buyer", "Procurement Lead"], gh: "procurement", se: null, topic: "procurement" }
   }
 };
 /* Human-readable names of the Stack Exchange communities used for Non-IT roles. */
@@ -800,7 +801,15 @@ const GH_ALT = {
   "AI Tester": ['"ai qa"', '"llm testing"'], "Data Analyst": ['"business intelligence"', '"power bi"'], "Data Engineer": ["etl", '"big data"'],
   "DevOps Engineer": ["sre", '"site reliability"'], "Cloud Engineer": ['"cloud architect"', '"cloud engineer"'], "Cybersecurity Engineer": ["infosec", '"penetration tester"'],
   "Database Administrator": ['"database administrator"', '"oracle dba"'], "Technical Architect": ['"solution architect"', '"software architect"'],
-  "Business Analyst": ['"business systems analyst"'], "Project Manager": ['"program manager"', '"scrum master"']
+  "Business Analyst": ['"business systems analyst"'], "Project Manager": ['"program manager"', '"scrum master"'],
+  // Non-IT: only exact job phrases, so GitHub does not return unrelated developers
+  "HR Manager": ['"human resources"', "hrbp"], "HR Executive": ['"hr generalist"', '"hr professional"'],
+  "Recruiter": ['"technical recruiter"', '"talent acquisition"'], "Talent Acquisition Specialist": ['"talent partner"', "recruiter"],
+  "Accountant": ['"chartered accountant"', "bookkeeper"], "Finance Manager": ['"financial controller"', '"fp&a"'],
+  "Operations Manager": ['"operations lead"'], "Sales Manager": ['"account executive"', '"account manager"'],
+  "Marketing Manager": ['"digital marketing"', '"growth marketer"'], "Business Development Executive": ['"partnerships manager"'],
+  "Customer Support Executive": ['"customer success"'], "Administration Manager": ['"administration manager"'],
+  "Supply Chain Manager": ['"logistics manager"'], "Procurement Manager": ['"purchasing manager"']
 };
 /* Location words GitHub should match for a country: its name, common names (USA, UK) and big cities/regions.
    GitHub treats several location: filters as OR, so this is still one search. */
@@ -1042,7 +1051,7 @@ const OpenAlexAdapter = {
     const items = (data.results || []).map(a => openAlexToCandidate(a, retrievedAt));
     const count = data.meta?.count || 0;
     let note = `Researchers on: ${topics.map(x => x.display_name).join("; ")} (${count.toLocaleString()} found)`;
-    if (openAlexBudget !== null) note += `. Free daily budget left: $${openAlexBudget.toFixed(3)}`;
+    if (openAlexBudget !== null) note += `. Free daily allowance left: ${Math.max(0, Math.round(openAlexBudget / (quota.oa?.limit || 0.1) * 100))}%`;
     return { items, hasMore: page * 15 < Math.min(count, 150), note };
   }
 };
@@ -1227,6 +1236,10 @@ function scoreCandidate(c, q) {
 }
 
 /* Merge candidates that are the same person (same GitHub login, ORCID iD, Stack Exchange account or personal website). */
+/* True when a candidate was found only through academic publications (OpenAlex), so recruiters know
+   the person is a researcher and may not work in an industry role. */
+const isResearcherOnly = c => c.sources.length > 0 && c.sources.every(s => s.api === "OpenAlex");
+const RTAG_TIP = "Found through academic publications only. This person is a researcher and may not work in an industry role.";
 function mergeCandidates(list) {
   const byKey = new Map(); const out = [];
   for (const c of list) {
@@ -1542,7 +1555,7 @@ function renderQuota(host) {
     item("GitHub profile reads", quota.ghCore, i => `${i.remaining.toLocaleString()} / ${i.limit.toLocaleString()}`, i => `(resets ${time(i.reset)})`),
     item("GitHub searches", quota.ghSearch, i => `${i.remaining} / ${i.limit}`, () => "per minute"),
     item("Stack Exchange", quota.se, i => `${i.remaining} / ${i.limit}`, () => "today"),
-    item("OpenAlex", quota.oa, i => `$${i.remaining.toFixed(3)} / $${i.limit.toFixed(2)}`, () => "today"));
+    item("OpenAlex", quota.oa, i => `${Math.max(0, Math.round(i.remaining / i.limit * 100))}%`, () => "of free daily allowance"));
 }
 
 /* Keep the toolbar buttons in step with the current view settings. */
@@ -1652,7 +1665,7 @@ function renderTable(list, section) {
     const primary = c.sources[0]; const e = shortEntry(section, c);
     const cells = [
       starButton(section, c),
-      [el("div", { class: "name", text: c.name || "Name not public" }), el("div", { class: "sub", text: c.title?.value || "" })],
+      [el("div", { class: "name" }, c.name || "Name not public", isResearcherOnly(c) ? el("span", { class: "rtag", title: RTAG_TIP, text: "Researcher" }) : null), el("div", { class: "sub", text: c.title?.value || "" })],
       [c.location?.value || el("span", { class: "na-text", text: "—" }), c.country ? el("div", { class: "sub", text: c.country.name }) : null],
       el("div", { class: "skills skills-cell" }, skills.length ? skills : el("span", { class: "na-text", text: "—" })),
       c.experience ? c.experience.label : el("span", { class: "na-text", text: "Not public" }),
@@ -1692,7 +1705,7 @@ function renderCard(c, section) {
   card.append(el("div", { class: "card-top" },
     el("div", { class: "avatar", "aria-hidden": "true", text: initials(c.name) }),
     el("div", { class: "card-id" },
-      el("h3", { class: "card-name", text: c.name || "Name not public" }),
+      el("h3", { class: "card-name" }, c.name || "Name not public", isResearcherOnly(c) ? el("span", { class: "rtag", title: RTAG_TIP, text: "Researcher" }) : null),
       el("div", { class: "card-title" }, c.title ? [c.title.value, badge(c.title.prov)] : roleFromText(c, q)),
       el("div", { class: "card-loc" }, locText ? ["📍 ", locText, c.country ? badge(c.country.prov) : null] : el("span", { class: "na-text", text: "Location not publicly available" }))),
     el("div", { class: "score", title: "Relevance to your search terms only" }, String(c.score), el("small", { text: "relevance" })),
