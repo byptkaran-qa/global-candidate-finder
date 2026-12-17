@@ -168,3 +168,5 @@ There were no JavaScript errors. Browsers always log these network messages, and
 - **OpenAlex usage:** shown as a percentage of the free daily allowance, with no dollar sign.
 
 **Automated suites:** feature tests 47/47 pass (4 new: no dollar sign, Researcher tag, Non-IT GitHub phrases, no language filter for Non-IT). Token security tests 16/16 pass. No JavaScript errors; no overflow at 375 px.
+
+**Research topic fix (found during the final live check):** OpenAlex was given the word "recruitment" for Recruiter and Talent Acquisition, which matched clinical-trial and muscle research. Five Non-IT roles now use topic words that were each checked against OpenAlex: Recruiter and Talent Acquisition use "employee recruitment", Business Development uses "entrepreneurship", Administration uses "workplace management" and Business Analyst uses "business process modeling". Live India + Talent Acquisition Specialist went from 12 to 20 candidates, with HR research topics. Feature tests still 47/47.
